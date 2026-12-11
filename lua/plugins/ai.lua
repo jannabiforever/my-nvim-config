@@ -27,7 +27,23 @@ return {
       },
     },
     config = function(_, opts)
+      -- newer Claude models sometimes explain themselves ("Under ## Map, ... so the next
+      -- thing is ...") and wrap the answer in a ``` fence; forbid that in the prompt
+      local system = vim.deepcopy(require("minuet.config").default_system)
+      system.guidelines = system.guidelines
+        .. "\n- Output ONLY the raw text to insert at <cursorPosition>. Never explain, reason, "
+        .. "describe the file, or talk to the user. Never wrap the output in ``` fences."
+      opts.provider_options.claude.system = system
       require("minuet").setup(opts)
+
+      -- safety net: if a fence still slips through, keep only what is inside it
+      local common = require("minuet.backends.common")
+      local parse = common.parse_completion_items
+      common.parse_completion_items = function(raw, provider)
+        return vim.tbl_map(function(item)
+          return item:match("```[^\n]*\n(.-)\n?```") or item
+        end, parse(raw, provider))
+      end
       local function invoke(dir)
         return function()
           if vim.bo.buftype ~= "" then
