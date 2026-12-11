@@ -1,0 +1,11 @@
+{
+  "name": "my-nvim-config",
+  "build": { "dockerfile": "Dockerfile" },
+  "remoteUser": "vscode",
+  // 레포를 ~/.config/nvim 으로 연결하고 lazy-lock.json 기준으로 플러그인을 미리 받아 둔다.
+  "postCreateCommand": "bash .devcontainer/post-create.sh",
+  // minuet / codecompanion (Claude) 용. 호스트에 ANTHROPIC_API_KEY가 있으면 그대로 넘긴다.
+  "remoteEnv": {
+    "ANTHROPIC_API_KEY": "${localEnv:ANTHROPIC_API_KEY}"
+  }
+}
