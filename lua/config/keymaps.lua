@@ -3,5 +3,6 @@
 -- Add any additional keymaps here
 
 require("cbm")
+require("zed")
 
 Snacks.toggle.inlay_hints():map("<leader>:")
