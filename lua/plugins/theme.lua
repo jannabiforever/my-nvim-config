@@ -1,11 +1,9 @@
 return {
-  -- light style, no background of its own: the terminal's translucent background shows through
+  -- light style with its own solid background
   {
     "folke/tokyonight.nvim",
     opts = {
       style = "day",
-      transparent = true,
-      styles = { sidebars = "transparent", floats = "transparent" },
       on_highlights = function(hl, c)
         -- inlay hints: faded theme blue, no grey block behind them
         hl.LspInlayHint = { fg = require("tokyonight.util").blend_bg(c.blue, 0.5), italic = true }
