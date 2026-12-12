@@ -4,5 +4,6 @@
 
 require("cbm")
 require("zed")
+require("git_switch")
 
 Snacks.toggle.inlay_hints():map("<leader>:")
