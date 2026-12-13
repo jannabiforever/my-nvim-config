@@ -101,7 +101,7 @@ local function read_json(path)
   end
   local ok, data = pcall(vim.json.decode, strip_jsonc(text), { luanil = { object = true, array = true } })
   if not ok or type(data) ~= "table" then
-    vim.notify("project_format: " .. path .. " 를 읽지 못했어요", vim.log.levels.WARN)
+    vim.notify("project_format: " .. path .. " could not be read", vim.log.levels.WARN)
     data = false
   end
   cache[path] = { mtime = stat.mtime.sec, data = data }

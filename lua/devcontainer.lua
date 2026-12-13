@@ -85,7 +85,7 @@ end
 local function ensure_tools(arch, cb)
   local urls = TOOLS[arch]
   if not urls then
-    return notify("지원하지 않는 컨테이너 arch: " .. arch, vim.log.levels.ERROR)
+    return notify("Unsupported container arch: " .. arch, vim.log.levels.ERROR)
   end
   local dir = vim.fs.joinpath(CACHE, arch)
   local script = ([[
@@ -148,10 +148,10 @@ end
 function M.open(root)
   root = root or M.root()
   if not root then
-    return notify("devcontainer.json을 찾지 못했어요", vim.log.levels.WARN)
+    return notify("No devcontainer.json found", vim.log.levels.WARN)
   end
   if vim.fn.executable("devcontainer") == 0 then
-    return notify("devcontainer CLI가 없어요: npm i -g @devcontainers/cli", vim.log.levels.ERROR)
+    return notify("devcontainer CLI not found: npm i -g @devcontainers/cli", vim.log.levels.ERROR)
   end
   -- 열 때 넘긴 파일들은 컨테이너 안 경로(workspace 기준 상대 경로)로 넘긴다
   local files = {}
@@ -163,7 +163,7 @@ function M.open(root)
   end
 
   vim.fn.mkdir(CACHE, "p")
-  notify("컨테이너를 올리는 중... (처음엔 이미지 빌드로 오래 걸릴 수 있어요)")
+  notify("Starting container... (the first run builds the image and can take a while)")
   run({
     "devcontainer", "up", "--workspace-folder", root,
     "--mount", "type=bind,source=" .. CACHE .. ",target=" .. MOUNT,
@@ -186,14 +186,14 @@ local function prompt()
   if not root or vim.fn.executable("devcontainer") == 0 or read_choices()[root] == "local" then
     return
   end
-  vim.ui.select({ "컨테이너에서 열기", "이번엔 로컬로", "이 프로젝트는 항상 로컬로" }, {
-    prompt = "devcontainer 발견: " .. vim.fn.fnamemodify(root, ":~"),
+  vim.ui.select({ "Reopen in container", "Stay local this time", "Always stay local for this project" }, {
+    prompt = "Devcontainer found: " .. vim.fn.fnamemodify(root, ":~"),
   }, function(_, idx)
     if idx == 1 then
       M.open(root)
     elseif idx == 3 then
       write_choice(root, "local")
-      notify(":DevcontainerReset 으로 되돌릴 수 있어요")
+      notify("Undo with :DevcontainerReset")
     end
   end)
 end
@@ -201,12 +201,12 @@ end
 function M.setup()
   vim.api.nvim_create_user_command("DevcontainerOpen", function()
     M.open()
-  end, { desc = "현재 프로젝트를 devcontainer 안의 nvim으로 다시 열기" })
+  end, { desc = "Reopen the current project in nvim inside its devcontainer" })
   vim.api.nvim_create_user_command("DevcontainerReset", function()
     local root = M.root()
     if root then
       write_choice(root, nil)
-      notify("이 프로젝트의 '항상 로컬' 선택을 지웠어요")
+      notify("Cleared the 'always local' choice for this project")
     end
   end, {})
   -- VeryLazy 시점(VimEnter 이후)에 불리므로 바로 묻는다

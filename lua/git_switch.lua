@@ -15,7 +15,7 @@ local function switch(picker, item)
   elseif item.commit then
     cmd = { "git", "switch", "--detach", item.commit }
   else
-    Snacks.notify.warn("브랜치를 찾지 못했어요", { title = "git switch" })
+    Snacks.notify.warn("No branch found", { title = "git switch" })
     return
   end
   Snacks.picker.util.cmd(cmd, function()
