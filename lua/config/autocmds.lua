@@ -12,3 +12,6 @@ require("devcontainer").setup()
 
 -- 터미널 기본 배경을 컬러스킴 배경에 맞춘다: Rex 창 여백/타이틀바가 어두워졌다 밝아지는 흔들림 방지 (lua/term_bg.lua)
 require("term_bg").setup()
+
+-- 셸 터미널을 오른쪽 패널로 연다 (lua/panels.lua). explorer 위치는 lua/plugins/panels.lua
+require("panels").setup()
