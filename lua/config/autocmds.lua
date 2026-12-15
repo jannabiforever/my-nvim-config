@@ -9,3 +9,6 @@
 
 -- .devcontainer가 있는 프로젝트면 컨테이너 안에서 다시 열지 묻는다 (lua/devcontainer.lua)
 require("devcontainer").setup()
+
+-- 터미널 기본 배경을 컬러스킴 배경에 맞춘다: Rex 창 여백/타이틀바가 어두워졌다 밝아지는 흔들림 방지 (lua/term_bg.lua)
+require("term_bg").setup()
