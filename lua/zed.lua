@@ -62,6 +62,7 @@ map("n", "<C-->", "<C-o>", { desc = "Go Back (Zed ctrl--)" })
 
 -- ── vim 모드 (Zed assets/keymaps/vim.json) ───────────────────────────────────
 -- 여긴 Zed가 vim/LazyVim과 다르게 동작하던 키만 맞춘다. gd gD gy gI K ]d [d gc [b ]b 는 원래 같다.
+-- Zed의 cx(exchange), ctrl-w d(정의를 split으로)는 옮기지 않았다.
 map("n", "gh", function() return vim.lsp.buf.hover() end, { desc = "Hover (Zed gh)" })
 map("n", "gA", function() Snacks.picker.lsp_references() end, { desc = "All References (Zed gA)" })
 map({ "n", "x" }, "g.", vim.lsp.buf.code_action, { desc = "Code Actions (Zed g.)" })
@@ -94,6 +95,28 @@ map("n", "]e", "<cmd>execute 'move .+' . v:count1<cr>==", { desc = "Move Line Do
 map("n", "[e", "<cmd>execute 'move .-' . (v:count1 + 1)<cr>==", { desc = "Move Line Up (Zed [e)" })
 map("n", "]r", function() Snacks.words.jump(vim.v.count1) end, { desc = "Next Reference (Zed ]r)" })
 map("n", "[r", function() Snacks.words.jump(-vim.v.count1) end, { desc = "Prev Reference (Zed [r)" })
+
+-- g]/g[: 진단 이동 (Zed g] / g[, ]d/[d와 같음).
+map("n", "g]", function() vim.diagnostic.jump({ count = vim.v.count1, float = true }) end, { desc = "Next Diagnostic (Zed g])" })
+map("n", "g[", function() vim.diagnostic.jump({ count = -vim.v.count1, float = true }) end, { desc = "Prev Diagnostic (Zed g[)" })
+
+-- d 연산자 git 동작 (Zed vim_operator == d): do / dO / dp / du / dU.
+-- diff 모드(:diffsplit, vimdiff)에선 vim 기본 do(diffget)/dp(diffput)를 그대로 쓴다.
+local function gs() return require("gitsigns") end
+local function then_next()
+  vim.schedule(function() gs().nav_hunk("next") end)
+end
+map("n", "do", function()
+  if vim.wo.diff then return vim.cmd.normal({ vim.v.count1 .. "do", bang = true }) end
+  gs().preview_hunk_inline()
+end, { desc = "Toggle Hunk Diff (Zed do)" })
+map("n", "dp", function()
+  if vim.wo.diff then return vim.cmd.normal({ vim.v.count1 .. "dp", bang = true }) end
+  gs().reset_hunk()
+end, { desc = "Restore Hunk (Zed dp)" })
+map("n", "dO", function() gs().stage_hunk() end, { desc = "Toggle Staged (Zed dO)" })
+map("n", "du", function() gs().stage_hunk(nil, nil, then_next) end, { desc = "Stage Hunk and Next (Zed du)" })
+map("n", "dU", function() gs().stage_hunk(nil, nil, then_next) end, { desc = "Unstage Hunk and Next (Zed dU)" })
 
 -- ── Zed keymap.json에 직접 넣어 두었던 space 단축키 ─────────────────────────
 map("n", "<leader>kr", "<cmd>LspRestart<cr>", { desc = "Restart Language Server" })
