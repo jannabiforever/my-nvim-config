@@ -119,7 +119,11 @@ map("n", "du", function() gs().stage_hunk(nil, nil, then_next) end, { desc = "St
 map("n", "dU", function() gs().stage_hunk(nil, nil, then_next) end, { desc = "Unstage Hunk and Next (Zed dU)" })
 
 -- ── Zed keymap.json에 직접 넣어 두었던 space 단축키 ─────────────────────────
-map("n", "<leader>kr", "<cmd>LspRestart<cr>", { desc = "Restart Language Server" })
+map("n", "<leader>kr", function()
+  -- nvim 0.12+: 내장 :lsp restart (nvim-lspconfig의 :LspRestart는 제거됨)
+  if vim.fn.exists(":LspRestart") == 2 then return vim.cmd("LspRestart") end
+  vim.cmd("lsp restart")
+end, { desc = "Restart Language Server" })
 map("n", "<leader>gv", function() Snacks.lazygit(root()) end, { desc = "Git Panel (lazygit)" })
 map("n", "<leader>dv", "<cmd>Trouble diagnostics toggle<cr>", { desc = "Diagnostics" })
 map("n", "<leader>pv", function() Snacks.explorer.reveal() end, { desc = "Project Panel (Explorer)" })
