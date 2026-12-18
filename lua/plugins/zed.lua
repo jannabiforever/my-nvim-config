@@ -49,4 +49,27 @@ return {
       { "S", mode = "x", false },
     },
   },
+
+  -- Zed vim 비주얼 g a(editor::SelectAllMatches): 선택한 텍스트의 모든 일치 항목에 멀티 커서.
+  -- 커서가 여럿일 때 노멀 모드 <esc>로 해제 (비주얼에서는 <esc> 두 번).
+  {
+    "jake-stewart/multicursor.nvim",
+    branch = "1.0",
+    keys = {
+      { "ga", function() require("multicursor-nvim").matchAllAddCursors() end, mode = "x", desc = "Select All Matches (Zed g a)" },
+    },
+    config = function()
+      local mc = require("multicursor-nvim")
+      mc.setup()
+      mc.addKeymapLayer(function(layerSet)
+        layerSet("n", "<esc>", function()
+          if not mc.cursorsEnabled() then
+            mc.enableCursors()
+          else
+            mc.clearCursors()
+          end
+        end)
+      end)
+    end,
+  },
 }
