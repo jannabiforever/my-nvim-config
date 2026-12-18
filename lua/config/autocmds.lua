@@ -15,3 +15,6 @@ require("term_bg").setup()
 
 -- 셸 터미널을 오른쪽 패널로 연다 (lua/panels.lua). explorer 위치는 lua/plugins/panels.lua
 require("panels").setup()
+
+-- 공백 표시: Zed처럼 선택 영역 안에서만 "·" (lua/whitespace.lua)
+require("whitespace").setup()
