@@ -6,7 +6,11 @@ return {
     opts = {
       picker = {
         sources = {
-          explorer = { layout = { layout = { position = "right" } } },
+          explorer = {
+            layout = { layout = { position = "right" } },
+            -- Zed project panel: % creates a file (same as the default `a`)
+            win = { list = { keys = { ["%"] = "explorer_add" } } },
+          },
         },
       },
     },
