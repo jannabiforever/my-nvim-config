@@ -5,6 +5,11 @@
 local M = {}
 
 function M.setup()
+  -- `nvim <file>` loads config.autocmds before snacks.nvim, so wait until it exists
+  if not _G.Snacks then
+    vim.api.nvim_create_autocmd("User", { pattern = "VeryLazy", once = true, callback = M.setup })
+    return
+  end
   local term = Snacks.terminal
   local open = term.open
   term.open = function(cmd, opts)
