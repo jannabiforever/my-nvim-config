@@ -13,10 +13,15 @@
 | fzf, lazygit | 피커, `<leader>gg` git UI | 권장 |
 | D2Coding Nerd Font | 터미널 폰트 (아이콘 포함) | 권장 |
 | Node.js + TypeScript ≥ 7 | TS/JS LSP (`tsc --lsp`). 프로젝트의 TS가 7 미만이면 PATH의 tsc를 씀 | TS 작업 시 |
+| ImageMagick, Ghostscript | 버퍼에 그림(PNG 외)·PDF 표시. Kitty 그래픽을 지원하는 터미널(Rex, Ghostty, Kitty) 필요 | 그림·PDF 볼 때 |
 | macism | 노멀 모드에서 입력기를 ABC로 자동 전환 | macOS + 한글 입력 시 |
 | `ANTHROPIC_API_KEY` 환경 변수 | minuet-ai 자동완성, CodeCompanion 채팅 | AI 기능 사용 시 |
 | codebase-memory-mcp | CodeCompanion에 붙는 MCP 서버 | AI 채팅 사용 시 |
 | nixd | Nix LSP (Mason 대신 PATH에서 찾음) | Nix 작업 시 |
+
+## PDF 보기
+
+PDF를 열면 첫 페이지가 그림으로 뜬다. `n`/`p` 다음·이전 페이지(`3n`처럼 숫자 가능), `gg`/`G` 처음·마지막, `12G` 12페이지로, `o` 미리보기 앱으로 열기.
 
 ## Install
 
@@ -25,7 +30,7 @@
 ### macOS
 
 ```zsh
-brew install neovim git ripgrep fd fzf lazygit curl tree-sitter node
+brew install neovim git ripgrep fd fzf lazygit curl tree-sitter node imagemagick ghostscript
 brew install --cask font-d2coding-nerd-font
 brew tap laishulu/homebrew && brew install macism
 npm i -g typescript
